@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shades of Black</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      padding: 48px 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    header p {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      color: #666;
+      max-width: 500px;
+      margin-inline: auto;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #222;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #444;
+    }
+
+    .swatch {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      transition: opacity 0.2s;
+      position: relative;
+    }
+
+    .swatch .hex-label {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+    }
+
+    .copy-hint {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.3);
+      font-family: -apple-system, sans-serif;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .card:hover .copy-hint { color: rgba(255,255,255,0.6); }
+
+    .info {
+      padding: 20px;
+      background: #111;
+    }
+
+    .info h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .info p {
+      font-size: 0.875rem;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 10px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #fff;
+      color: #000;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 64px;
+      color: #333;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Shades of Black</h1>
+  <p>Not all blacks are equal. Pick whatever doesn't hurt your eyes after three hours.</p>
+</header>
+
+<div class="grid">
+
+  <div class="card" onclick="copy('#000000')">
+    <div class="swatch" style="background:#000000; color:#fff;">
+      <span class="hex-label">#000000</span>
+      <span class="copy-hint">click to copy</span>
+    </div>
+    <div class="info">
+      <h2>Pure Black</h2>
+      <p>Total void. Looks sharp on white, but on dark mode? Kinda harsh. Feels like staring into a phone at 2 AM.</p>
+      <span class="tag" style="background:#1a1a1a; color:#666;">Classic</span>
+    </div>
+  </div>
+
+  <div class="card" onclick="copy('#111111')">
+    <div class="swatch" style="background:#111111; color:#fff;">
+      <span class="hex-label">#111111</span>
+      <span class="copy-hint">click to copy</span>
+    </div>
+    <div class="info">
+      <h2>Off-Black</h2>
+      <p>Softer, less aggressive. Most designers sneak this in for text on dark backgrounds. Feels… human.</p>
+      <span class="tag" style="background:#1a1a1a; color:#666;">Designer Pick</span>
+    </div>
+  </div>
+
+  <div class="card" onclick="copy('#1a1a1a')">
+    <div class="swatch" style="background:#1a1a1a; color:#fff;">
+      <span class="hex-label">#1a1a1a</span>
+      <span class="copy-hint">click to copy</span>
+    </div>
+    <div class="info">
+      <h2>Off-Black Alt</h2>
+      <p>The #1a1a1a variant — slightly warmer, still almost invisible from pure black. A crowd favourite.</p>
+      <span class="tag" style="background:#222; color:#666;">Subtle Warmth</span>
+    </div>
+  </div>
+
+  <div class="card" onclick="copy('#333333')">
+    <div class="swatch" style="background:#333333; color:#fff;">
+      <span class="hex-label">#333333</span>
+      <span class="copy-hint">click to copy</span>
+    </div>
+    <div class="info">
+      <h2>Charcoal</h2>
+      <p>"I'm not black, I'm just brooding." Great for nav bars or cards. Has presence without being aggressive.</p>
+      <span class="tag" style="background:#222; color:#666;">UI Components</span>
+    </div>
+  </div>
+
+  <div class="card" onclick="copy('#0f0f0f')">
+    <div class="swatch" style="background:#0f0f0f; color:#fff;">
+      <span class="hex-label">#0f0f0f</span>
+      <span class="copy-hint">click to copy</span>
+    </div>
+    <div class="info">
+      <h2>Jet Black</h2>
+      <p>Almost too dark, but sexy on OLED screens. Like velvet. That extra depth you can't quite explain.</p>
+      <span class="tag" style="background:#1a1a1a; color:#e040fb;">✦ OLED Magic</span>
+    </div>
+  </div>
+
+  <div class="card" onclick="copy('#121212')">
+    <div class="swatch" style="background:#121212; color:#fff;">
+      <span class="hex-label">#121212</span>
+      <span class="copy-hint">click to copy</span>
+    </div>
+    <div class="info">
+      <h2>Warm Black</h2>
+      <p>Has a tiny red undertone. Makes dark mode feel cozy, not cold. Material Design's recommended dark surface.</p>
+      <span class="tag" style="background:#1a1a1a; color:#ff7043;">♥ Cozy Mode</span>
+    </div>
+  </div>
+
+  <div class="card" onclick="copy('#1c1c1c')">
+    <div class="swatch" style="background:#1c1c1c; color:#fff;">
+      <span class="hex-label">#1c1c1c</span>
+      <span class="copy-hint">click to copy</span>
+    </div>
+    <div class="info">
+      <h2>Warm Black Alt</h2>
+      <p>The slightly lighter warm variant. Apple uses this exact shade in their native dark mode system UI.</p>
+      <span class="tag" style="background:#1a1a1a; color:#ff7043;">♥ Apple Dark</span>
+    </div>
+  </div>
+
+  <div class="card" onclick="copy('#000000')">
+    <div class="swatch" style="background:#000000; color:transparent; position:relative; overflow:hidden;">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#000 45%,#0a0a0a 100%);"></div>
+      <span class="hex-label" style="color:#fff; position:relative; z-index:1;">#000000</span>
+      <span class="copy-hint" style="color:rgba(255,255,255,0.2);">click to copy</span>
+    </div>
+    <div class="info">
+      <h2>True Black (OLED)</h2>
+      <p>The screen turns off. Zero light. Magic for battery life — but only if your users have fancy phones.</p>
+      <span class="tag" style="background:#1a1a1a; color:#00e5ff;">⚡ Battery Saver</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Click any card to copy the hex. Go dark mode first — go warm. People don't want to feel judged by their own wallpaper.</p>
+</footer>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+  function copy(hex) {
+    navigator.clipboard.writeText(hex).then(() => {
+      const t = document.getElementById('toast');
+      t.textContent = `Copied ${hex}`;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    });
+  }
+</script>
+
+</body>
+</html>
